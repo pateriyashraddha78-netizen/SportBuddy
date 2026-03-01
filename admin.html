@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sports Buddy - Admin Panel</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-futbol"></i> Sports Buddy Admin
+            </div>
+            <ul class="nav-links">
+                <li><a href="#dashboard">Dashboard</a></li>
+                <li><a href="#sports">Sports</a></li>
+                <li><a href="#locations">Locations</a></li>
+                <li><a href="#users">Users</a></li>
+                <li><a href="#events">Events</a></li>
+            </ul>
+            <div class="nav-buttons">
+                <a href="index.html" class="btn btn-secondary">View Site</a>
+                <button id="logoutBtn" class="btn btn-danger">Logout</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div id="alertContainer"></div>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="dashboard-section">
+            <div class="container">
+                <h1>Admin Dashboard</h1>
+                
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-sport"></i>
+                        <div class="stat-info">
+                            <h3>Sports</h3>
+                            <p id="totalSports">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-city"></i>
+                        <div class="stat-info">
+                            <h3>Cities</h3>
+                            <p id="totalCities">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-map"></i>
+                        <div class="stat-info">
+                            <h3>Areas</h3>
+                            <p id="totalAreas">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-users"></i>
+                        <div class="stat-info">
+                            <h3>Users</h3>
+                            <p id="totalUsers">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-calendar"></i>
+                        <div class="stat-info">
+                            <h3>Events</h3>
+                            <p id="totalEvents">0</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sports Management -->
+        <section id="sports" class="admin-section">
+            <div class="container">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Sports Categories Management</h2>
+                        <button class="btn btn-primary" onclick="showAddSportForm()">
+                            <i class="fas fa-plus"></i> Add Sport
+                        </button>
+                    </div>
+                    
+                    <!-- Add Sport Form -->
+                    <div id="addSportFormContainer" style="display: none;">
+                        <form id="addSportForm">
+                            <div class="form-group">
+                                <label for="sportName">Sport Name</label>
+                                <input type="text" id="sportName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="sportDescription">Description</label>
+                                <textarea id="sportDescription" rows="3"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="sportIcon">Icon Class (Font Awesome)</label>
+                                <input type="text" id="sportIcon" placeholder="e.g., fas fa-football">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Add Sport</button>
+                            <button type="button" class="btn btn-secondary" onclick="hideAddSportForm()">Cancel</button>
+                        </form>
+                    </div>
+                    
+                    <!-- Sports List -->
+                    <div id="sportsList"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Locations Management -->
+        <section id="locations" class="admin-section">
+            <div class="container">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Cities Management</h2>
+                        <button class="btn btn-primary" onclick="showAddCityForm()">
+                            <i class="fas fa-plus"></i> Add City
+                        </button>
+                    </div>
+                    
+                    <!-- Add City Form -->
+                    <div id="addCityFormContainer" style="display: none;">
+                        <form id="addCityForm">
+                            <div class="form-group">
+                                <label for="cityName">City Name</label>
+                                <input type="text" id="cityName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="cityState">State/Province</label>
+                                <input type="text" id="cityState" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="cityCountry">Country</label>
+                                <input type="text" id="cityCountry" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Add City</button>
+                            <button type="button" class="btn btn-secondary" onclick="hideAddCityForm()">Cancel</button>
+                        </form>
+                    </div>
+                    
+                    <!-- Cities List -->
+                    <div id="citiesList"></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Areas Management</h2>
+                        <button class="btn btn-primary" onclick="showAddAreaForm()">
+                            <i class="fas fa-plus"></i> Add Area
+                        </button>
+                    </div>
+                    
+                    <!-- Add Area Form -->
+                    <div id="addAreaFormContainer" style="display: none;">
+                        <form id="addAreaForm">
+                            <div class="form-group">
+                                <label for="areaName">Area Name</label>
+                                <input type="text" id="areaName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="areaCity">City</label>
+                                <select id="areaCity" required>
+                                    <option value="">Select City</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="areaZipCode">ZIP/Postal Code</label>
+                                <input type="text" id="areaZipCode">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Add Area</button>
+                            <button type="button" class="btn btn-secondary" onclick="hideAddAreaForm()">Cancel</button>
+                        </form>
+                    </div>
+                    
+                    <!-- Areas List -->
+                    <div id="areasList"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Users Management -->
+        <section id="users" class="admin-section">
+            <div class="container">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Users Management</h2>
+                    </div>
+                    <div id="usersList"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Events Management -->
+        <section id="events" class="admin-section">
+            <div class="container">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Events Management</h2>
+                    </div>
+                    <div id="eventsList"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Scripts -->
+    <script type="module" src="js/firebase-config.js"></script>
+    <script type="module" src="js/auth.js"></script>
+    <script type="module" src="js/admin.js"></script>
+    <script>
+        // Form toggle functions
+        function showAddSportForm() {
+            document.getElementById('addSportFormContainer').style.display = 'block';
+        }
+        
+        function hideAddSportForm() {
+            document.getElementById('addSportFormContainer').style.display = 'none';
+            document.getElementById('addSportForm').reset();
+        }
+        
+        function showAddCityForm() {
+            document.getElementById('addCityFormContainer').style.display = 'block';
+        }
+        
+        function hideAddCityForm() {
+            document.getElementById('addCityFormContainer').style.display = 'none';
+            document.getElementById('addCityForm').reset();
+        }
+        
+        function showAddAreaForm() {
+            document.getElementById('addAreaFormContainer').style.display = 'block';
+        }
+        
+        function hideAddAreaForm() {
+            document.getElementById('addAreaFormContainer').style.display = 'none';
+            document.getElementById('addAreaForm').reset();
+        }
+    </script>
+</body>
+</html>

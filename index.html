@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sports Buddy - Find Your Sports Partner</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-futbol"></i> Sports Buddy
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#events">Events</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-buttons">
+                <button id="loginBtn" class="btn btn-secondary" onclick="showLoginModal()">Login</button>
+                <button id="registerBtn" class="btn btn-primary" onclick="showRegisterModal()">Register</button>
+                <button id="logoutBtn" class="btn btn-danger" style="display: none;">Logout</button>
+                <div id="userMenu" style="display: none;">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div id="alertContainer"></div>
+
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="container">
+                <h1>Find Your Sports Buddy</h1>
+                <p>Connect with sports enthusiasts near you. Play together, grow together.</p>
+                <button class="btn btn-primary btn-large" onclick="showAddEventModal()">
+                    <i class="fas fa-plus"></i> Create Event
+                </button>
+            </div>
+        </section>
+
+        <!-- Search Section -->
+        <section class="search-section">
+            <div class="container">
+                <div class="card">
+                    <h2>Find Events Near You</h2>
+                    <form id="searchForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="searchSport">Sport <a href="#" onclick="app.promptAddSport(); return false;" class="small-link">+ add</a></label>
+                                <select id="searchSport" class="sport-select">
+                                    <option value="">All Sports</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="searchCity">City <a href="#" onclick="app.promptAddCity(); return false;" class="small-link">+ add</a></label>
+                                <select id="searchCity" class="city-select">
+                                    <option value="">All Cities</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="searchDate">Date</label>
+                                <input type="date" id="searchDate">
+                            </div>
+                            <div class="form-group">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-search"></i> Search
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Events Section -->
+        <section id="events" class="events-section">
+            <div class="container">
+                <h2>Upcoming Events</h2>
+                <div id="eventsContainer" class="events-grid">
+                    <!-- Events will be loaded here dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features">
+            <div class="container">
+                <h2>Why Choose Sports Buddy?</h2>
+                <div class="features-grid">
+                    <div class="feature">
+                        <i class="fas fa-users"></i>
+                        <h3>Connect with Players</h3>
+                        <p>Find sports enthusiasts near you and build meaningful connections.</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-calendar-alt"></i>
+                        <h3>Organize Events</h3>
+                        <p>Create and manage sports events easily with our platform.</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h3>Local Sports</h3>
+                        <p>Discover sports activities happening in your area.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="hideLoginModal()">&times;</span>
+            <h2>Login to Sports Buddy</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Login</button>
+                <p class="text-center">
+                    Don't have an account? <a href="#" onclick="showRegisterModal()">Register</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="hideRegisterModal()">&times;</span>
+            <h2>Join Sports Buddy</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="registerName">Full Name</label>
+                    <input type="text" id="registerName" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Email</label>
+                    <input type="email" id="registerEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Password</label>
+                    <input type="password" id="registerPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerSkillLevel">Skill Level</label>
+                    <select id="registerSkillLevel" required>
+                        <option value="beginner">Beginner</option>
+                        <option value="intermediate">Intermediate</option>
+                        <option value="advanced">Advanced</option>
+                        <option value="professional">Professional</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="registerSports">Preferred Sports (comma separated)</label>
+                    <input type="text" id="registerSports" placeholder="e.g., Football, Basketball, Tennis">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Register</button>
+                <p class="text-center">
+                    Already have an account? <a href="#" onclick="showLoginModal()">Login</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Event Modal -->
+    <div id="addEventModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="hideAddEventModal()">&times;</span>
+            <h2>Create New Event</h2>
+            <form id="addEventForm">
+                <div class="form-group">
+                    <label for="eventTitle">Event Title</label>
+                    <input type="text" id="eventTitle" required>
+                </div>
+                <div class="form-group">
+                    <label for="eventSport">Sport <a href="#" onclick="app.promptAddSport(); return false;" class="small-link">+ add</a></label>
+                    <select id="eventSport" class="sport-select" required>
+                        <option value="">Select Sport</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="eventCity">City <a href="#" onclick="app.promptAddCity(); return false;" class="small-link">+ add</a></label>
+                    <select id="eventCity" class="city-select" required>
+                        <option value="">Select City</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="eventArea">Area</label>
+                    <select id="eventArea" required>
+                        <option value="">Select Area</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="eventLocation">Specific Location</label>
+                    <input type="text" id="eventLocation" placeholder="e.g., Central Park, Field #3" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="eventDate">Date</label>
+                        <input type="date" id="eventDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="eventTime">Time</label>
+                        <input type="time" id="eventTime" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="eventSkillLevel">Required Skill Level</label>
+                    <select id="eventSkillLevel" required>
+                        <option value="beginner">Beginner</option>
+                        <option value="intermediate">Intermediate</option>
+                        <option value="advanced">Advanced</option>
+                        <option value="professional">Professional</option>
+                        <option value="all">All Levels</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="eventMaxParticipants">Maximum Participants</label>
+                    <input type="number" id="eventMaxParticipants" min="2" max="50" value="10" required>
+                </div>
+                <div class="form-group">
+                    <label for="eventDescription">Description</label>
+                    <textarea id="eventDescription" rows="4" placeholder="Describe the event, equipment needed, etc." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Create Event</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="js/firebase-config.js"></script>
+    <script type="module" src="js/auth.js"></script>
+    <script type="module" src="js/app.js"></script>
+    <script>
+        // Modal functions
+        function showLoginModal() {
+            document.getElementById('loginModal').style.display = 'block';
+        }
+        
+        function hideLoginModal() {
+            document.getElementById('loginModal').style.display = 'none';
+        }
+        
+        function showRegisterModal() {
+            document.getElementById('registerModal').style.display = 'block';
+        }
+        
+        function hideRegisterModal() {
+            document.getElementById('registerModal').style.display = 'none';
+        }
+        
+        function showAddEventModal() {
+            document.getElementById('addEventModal').style.display = 'block';
+        }
+        
+        function hideAddEventModal() {
+            document.getElementById('addEventModal').style.display = 'none';
+        }
+        
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
